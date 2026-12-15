@@ -1,0 +1,21 @@
+# Docker updates are intentionally not enabled: the Red Hat image builds from
+# the Containerfile on the mirror's `internal` branch, not from the upstream
+# Dockerfile on `main`.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      # Minor/patch action bumps are routine; major bumps stay separate.
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # The fullsend workflows are managed by fullsend, not edited by bots.
+      - dependency-name: "fullsend-ai/fullsend"
