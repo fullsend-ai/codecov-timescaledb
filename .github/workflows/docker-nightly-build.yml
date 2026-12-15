@@ -1,17 +1,14 @@
 name: Docker Image Nightly Build CI
 
+# Red Hat note: this fork does not run the upstream nightly build or build on
+# pull requests. Timescale's RunsOn fleet and Docker Hub credentials are not
+# available here. See docs/upstream-diffs.md.
 on:
   push:
     branches:
       - cron_build
-  pull_request:
-    paths: .github/workflows/docker-nightly-build.yml
 
   workflow_dispatch:
-
-  schedule:
-    # run daily 0:00
-    - cron: '0 0 * * *'
 
 env:
   ORG: timescaledev

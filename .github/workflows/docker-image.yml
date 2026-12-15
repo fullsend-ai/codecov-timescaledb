@@ -1,8 +1,10 @@
 name: Release Docker Image
+# Red Hat note: this fork does not run the upstream Docker release build on
+# pull requests. Timescale's RunsOn fleet and Docker Hub credentials are not
+# available here. See docs/upstream-diffs.md.
 on:
   push:
     branches: [ release_docker, dev-build ]
-  pull_request:
   workflow_call:
     inputs:
       version:
