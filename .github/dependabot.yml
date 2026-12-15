@@ -17,5 +17,7 @@ updates:
           - minor
           - patch
     ignore:
-      # The fullsend workflows are managed by fullsend, not edited by bots.
+      # fullsend references its reusable workflows at @main today, so there is
+      # nothing for Dependabot to bump. Keep the ignore so a future SHA or tag
+      # pin does not produce a PR against the fullsend-managed scaffold.
       - dependency-name: "fullsend-ai/fullsend"
